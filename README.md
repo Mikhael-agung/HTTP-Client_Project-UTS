@@ -26,11 +26,16 @@ Program HTTP Client untuk komunikasi dengan REST API JSONPlaceholder. Dibuat seb
 - Fetch API
 - JSONPlaceholder API
 
-##Struktur File
+## Struktur File
+
 📁 http-client-js/
+
 ├── 📄 index.html
+
 ├── 📁 styles/
+
 │   └── 📄 style.css
+
 ├── 📁 js/
 │   ├── 📄 httpClient.js
 │   ├── 📄 apiService.js
