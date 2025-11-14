@@ -37,7 +37,11 @@ Program HTTP Client untuk komunikasi dengan REST API JSONPlaceholder. Dibuat seb
 │   └── 📄 style.css
 
 ├── 📁 js/
+
 │   ├── 📄 httpClient.js
+
 │   ├── 📄 apiService.js
+
 │   └── 📄 ui.js
+
 └── 📄 README.md
