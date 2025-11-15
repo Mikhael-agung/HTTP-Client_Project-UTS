@@ -4,8 +4,11 @@
  * UTS Pemrograman Jaringan
  */
 class APIService {
-    constructor() {
-        this.client = new HTTPClient();
+    constructor(
+        baseURL = 'https://jsonplaceholder.typicode.com',
+        httpClient = null
+    ) {
+        this.client = httpClient || new HTTPClient(baseURL);
         this.lastRequestTime = null;
     }
 
@@ -17,7 +20,6 @@ class APIService {
     validatePostData(postData) {
         const { title, body, userId } = postData;
         const errors = [];
-
         if (!title || title.trim().length === 0) {
             errors.push('Title harus diisi');
         } else if (title.trim().length < 3) {
@@ -125,7 +127,7 @@ class APIService {
             };
         }
 
-        const validation = this.validatePostData({...postData, userId: 1});
+        const validation = this.validatePostData({ ...postData, userId: 1 });
         if (!validation.isValid) {
             return {
                 success: false,
@@ -184,4 +186,12 @@ class APIService {
     getTotalAPICalls() {
         return this.client.getRequestCount();
     }
+
+    setClient(client) {
+        this.client = client;
+    }
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { APIService };
 }

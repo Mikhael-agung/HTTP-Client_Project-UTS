@@ -138,3 +138,7 @@ class HTTPClient {
         this.requestCount = 0;
     }
 }
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { HTTPClient };
+}

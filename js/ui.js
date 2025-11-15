@@ -4,8 +4,8 @@
  * UTS Pemrograman Jaringan
  */
 class UI {
-    constructor() {
-        this.apiService = new APIService();
+    constructor(apiService = null ) {
+        this.apiService = apiService || new APIService();
         this.currentAction = null;
         this.initializeEventListeners();
         this.showWelcomeMessage();
@@ -313,6 +313,10 @@ class UI {
     hideLoading() {
         document.getElementById('loading').classList.add('hidden');
     }
+
+    setAPIService(apiService) {
+        this.apiService = apiService;
+    }
 }
 
 // Initialize application ketika DOM sudah loaded
@@ -325,3 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
         alert('Error initializing application. Please check console for details.');
     }
 });
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { UI };
+}
